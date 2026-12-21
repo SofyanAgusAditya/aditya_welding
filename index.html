@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bengkel Las Listrik Aditya Welding — Prigen, Pasuruan</title>
+  <meta
+    name="description"
+    content="Bengkel Las Listrik Aditya Welding di Bulukandang, Prigen, Pasuruan. Menerima pembuatan pagar minimalis, pintu minimalis, kanopi, balkon, pintu lipat, tralis, railing tangga, dipan besi, lemari kaca rangka besi, kursi meja besi, konstruksi baja CNP, dan baja ringan."
+  />
+  <link rel="icon" type="image/jpeg" href="asset/web/logo.jpg" />
+  <link rel="apple-touch-icon" href="asset/web/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            stonebg: '#F8F7F4',
+            iron: '#1C1E21',
+            steel: '#4B5563',
+            brand: '#B91C1C',
+            brandDark: '#991B1B',
+            wa: '#15803D',
+            waDark: '#166534',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="antialiased selection:bg-red-100 selection:text-red-900">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-white border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <a href="#beranda" class="flex items-center gap-2.5 min-w-0">
+          <img
+            src="asset/web/logo.jpg"
+            alt="Logo Bengkel Las Listrik Aditya Welding"
+            class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border border-stone-200 shrink-0"
+          />
+          <div class="leading-tight min-w-0">
+            <span class="block font-bold text-iron text-sm sm:text-base tracking-tight truncate">Aditya Welding</span>
+            <span class="block text-[11px] text-steel font-medium truncate">Bengkel Las Listrik &bull; Prigen</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-4 lg:gap-7 text-sm font-medium text-steel shrink-0" aria-label="Navigasi utama">
+          <a href="#layanan" class="hover:text-iron transition-colors">Layanan</a>
+          <a href="#cara-pesan" class="hover:text-iron transition-colors">Cara Pesan</a>
+          <a href="#konsultasi" class="hover:text-iron transition-colors">Tanya Harga</a>
+          <a href="#lokasi" class="hover:text-iron transition-colors">Lokasi</a>
+          <a
+            href="https://wa.me/6281232988116?text=Halo%20Aditya%20Welding%2C%20saya%20ingin%20tanya%20mengenai%20jasa%20las%20listrik."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 bg-wa hover:bg-waDark text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406.016.594.016.188 0 .453-.078.703.531.266.625.891 2.172.969 2.328.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.156-.313.313-.141.609.172.297.781 1.297 1.688 2.094 1.156 1.031 2.141 1.359 2.438 1.5.297.141.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.156.5.219.563.344.078.125.078.719-.172 1.422z"/></svg>
+            WhatsApp
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-iron hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-iron/20"
+          aria-label="Buka menu navigasi"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+        >
+          <svg id="icon-menu" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-stone-200 px-4 pt-2 pb-4 space-y-1">
+      <a href="#layanan" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-steel hover:text-iron hover:bg-stone-100">Layanan</a>
+      <a href="#cara-pesan" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-steel hover:text-iron hover:bg-stone-100">Cara Pesan</a>
+      <a href="#konsultasi" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-steel hover:text-iron hover:bg-stone-100">Tanya Harga</a>
+      <a href="#lokasi" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-steel hover:text-iron hover:bg-stone-100">Lokasi &amp; Jam Buka</a>
+      <a
+        href="https://wa.me/6281232988116?text=Halo%20Aditya%20Welding%2C%20saya%20ingin%20tanya%20mengenai%20jasa%20las%20listrik."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-2 flex items-center justify-center gap-2 bg-wa hover:bg-waDark text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
+      >
+        Chat WhatsApp (0812-3298-8116)
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="beranda" class="bg-white border-b border-stone-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 md:py-16 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stonebg border border-stone-200 text-xs font-medium text-steel">
+              <span class="w-2 h-2 rounded-full bg-brand"></span>
+              Bulukandang, Kec. Prigen, Kab. Pasuruan
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-bold text-iron leading-[1.18] tracking-tight">
+              Bengkel Las Listrik untuk Pagar, Kanopi, hingga Konstruksi Baja
+            </h1>
+
+            <p class="text-steel text-base sm:text-lg leading-relaxed">
+              <strong class="text-iron">Bengkel Las Listrik Aditya Welding</strong> melayani pembuatan dan pemasangan berbagai pengerjaan besi serta baja ringan secara custom sesuai ukuran dan kebutuhan rumah, ruko, maupun bangunan Anda di wilayah Prigen dan sekitarnya.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+              <a
+                href="https://wa.me/6281232988116?text=Halo%20Aditya%20Welding%2C%20saya%20mau%20konsultasi%20pengerjaan%20las."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 bg-wa hover:bg-waDark text-white px-6 py-3 rounded-lg font-semibold text-sm sm:text-base transition-colors"
+              >
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406.016.594.016.188 0 .453-.078.703.531.266.625.891 2.172.969 2.328.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.156-.313.313-.141.609.172.297.781 1.297 1.688 2.094 1.156 1.031 2.141 1.359 2.438 1.5.297.141.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.156.5.219.563.344.078.125.078.719-.172 1.422z"/></svg>
+                Konsultasi via WhatsApp
+              </a>
+              <a
+                href="#layanan"
+                class="inline-flex items-center justify-center gap-2 bg-white hover:bg-stone-50 text-iron border border-stone-300 px-6 py-3 rounded-lg font-semibold text-sm sm:text-base transition-colors"
+              >
+                Lihat Daftar Layanan
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-4 border-t border-stone-200 text-xs sm:text-sm">
+              <div>
+                <span class="block font-semibold text-iron">Senin – Sabtu</span>
+                <span class="text-steel">07.00 – 18.00 WIB</span>
+              </div>
+              <div>
+                <span class="block font-semibold text-iron">Custom Ukuran</span>
+                <span class="text-steel">Sesuai lokasi &amp; model</span>
+              </div>
+              <div>
+                <span class="block font-semibold text-iron">Survey Lokasi</span>
+                <span class="text-steel">Area Prigen &amp; sekitar</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Photo Grid -->
+          <div class="lg:col-span-6 w-full max-w-xl mx-auto lg:max-w-none">
+            <div class="grid grid-cols-2 gap-3 sm:gap-4">
+              <div class="space-y-3 sm:space-y-4">
+                <div class="overflow-hidden rounded-xl border border-stone-200 bg-stone-100 aspect-square">
+                  <img
+                    src="asset/web/Kanopi.jpg"
+                    alt="Contoh referensi model Kanopi minimalis"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <div class="overflow-hidden rounded-xl border border-stone-200 bg-stone-100 aspect-[4/3]">
+                  <img
+                    src="asset/web/RailingTangga.jpg"
+                    alt="Contoh referensi model Railing Tangga besi"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              <div class="space-y-3 sm:space-y-4 pt-5 sm:pt-8">
+                <div class="overflow-hidden rounded-xl border border-stone-200 bg-stone-100 aspect-[4/3]">
+                  <img
+                    src="asset/web/Kontruksi_Baja_Cnp.jpg"
+                    alt="Contoh referensi model Konstruksi Baja CNP"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <div class="overflow-hidden rounded-xl border border-stone-200 bg-stone-100 aspect-square">
+                  <img
+                    src="asset/web/pagar_minimalis.jpg"
+                    alt="Contoh referensi model Pagar Minimalis"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layanan / Katalog -->
+    <section id="layanan" class="py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-brand">Daftar Pengerjaan</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-iron mt-1">Layanan Bengkel Las Aditya Welding</h2>
+            <p class="text-steel text-sm sm:text-base mt-2 max-w-2xl">
+              Pilih kategori di bawah untuk melihat referensi model pengerjaan. Klik salah satu layanan untuk melihat detail atau langsung tanya estimasi lewat WhatsApp.
+            </p>
+          </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div id="category-tabs" class="flex flex-wrap gap-2 mb-6 sm:mb-8" role="tablist" aria-label="Filter kategori layanan">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-category="semua"
+            class="cat-tab px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors bg-iron text-white"
+          >
+            Semua (12)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-category="eksterior"
+            class="cat-tab px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors bg-white text-steel border border-stone-200 hover:bg-stone-100 hover:text-iron"
+          >
+            Eksterior &amp; Pagar (6)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-category="interior"
+            class="cat-tab px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors bg-white text-steel border border-stone-200 hover:bg-stone-100 hover:text-iron"
+          >
+            Interior &amp; Furnitur (4)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-category="konstruksi"
+            class="cat-tab px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors bg-white text-steel border border-stone-200 hover:bg-stone-100 hover:text-iron"
+          >
+            Konstruksi Baja (2)
+          </button>
+        </div>
+
+        <!-- Services Grid -->
+        <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6"></div>
+
+        <!-- Honest Note about Photos & Maps -->
+        <div class="mt-8 p-4 sm:p-5 rounded-xl bg-white border border-stone-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <p class="text-xs sm:text-sm text-steel leading-relaxed">
+            <strong class="text-iron">Catatan:</strong> Gambar di atas adalah contoh referensi model. Ukuran, ketebalan bahan, dan warna cat bisa disesuaikan dengan permintaan. Untuk melihat foto dan video dokumentasi hasil pengerjaan asli di lapangan, silakan kunjungi profil Google Maps kami.
+          </p>
+          <a
+            href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJmdlMVRHX1y0RcsogW0MIIC0?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg border border-stone-300 bg-stone-50 hover:bg-stone-100 text-iron text-xs sm:text-sm font-semibold transition-colors"
+          >
+            Lihat Foto Asli di Maps
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alur Pemesanan -->
+    <section id="cara-pesan" class="py-14 sm:py-16 bg-white border-y border-stone-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-semibold uppercase tracking-wider text-brand">Alur Pengerjaan</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-iron mt-1">Cara Pemesanan Mudah &amp; Jelas</h2>
+          <p class="text-steel text-sm sm:text-base mt-2">
+            Proses dari konsultasi awal sampai terpasang rapi di lokasi Anda.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div class="p-5 rounded-xl bg-stonebg border border-stone-200">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-iron text-white text-sm font-bold mb-3">1</span>
+            <h3 class="font-semibold text-iron text-base">Hubungi via WhatsApp</h3>
+            <p class="text-steel text-sm mt-1.5 leading-relaxed">
+              Sampaikan jenis pengerjaan, contoh model yang diinginkan, serta perkiraan ukuran atau lokasi Anda.
+            </p>
+          </div>
+          <div class="p-5 rounded-xl bg-stonebg border border-stone-200">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-iron text-white text-sm font-bold mb-3">2</span>
+            <h3 class="font-semibold text-iron text-base">Survey &amp; Pengukuran</h3>
+            <p class="text-steel text-sm mt-1.5 leading-relaxed">
+              Kami datang mengecek ukuran langsung di lokasi agar ukuran pas dan spesifikasi bahan disepakati bersama.
+            </p>
+          </div>
+          <div class="p-5 rounded-xl bg-stonebg border border-stone-200">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-iron text-white text-sm font-bold mb-3">3</span>
+            <h3 class="font-semibold text-iron text-base">Pengerjaan di Bengkel</h3>
+            <p class="text-steel text-sm mt-1.5 leading-relaxed">
+              Pemotongan bahan, perakitan, pengelasan kuat, penghalusan sambungan, hingga pengecatan dasar &amp; finishing.
+            </p>
+          </div>
+          <div class="p-5 rounded-xl bg-stonebg border border-stone-200">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-iron text-white text-sm font-bold mb-3">4</span>
+            <h3 class="font-semibold text-iron text-base">Antar &amp; Pemasangan</h3>
+            <p class="text-steel text-sm mt-1.5 leading-relaxed">
+              Hasil pengerjaan diantar dan dipasang langsung di rumah atau bangunan Anda sampai rapi dan siap dipakai.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form Konsultasi Cepat ke WhatsApp -->
+    <section id="konsultasi" class="py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Form -->
+            <div class="lg:col-span-7 p-5 sm:p-8 lg:p-10">
+              <span class="text-xs font-semibold uppercase tracking-wider text-brand">Tanya Estimasi Harga</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-iron mt-1">Kirim Detail Pesanan ke WhatsApp</h2>
+              <p class="text-steel text-sm mt-2">
+                Isi detail singkat di bawah agar kami bisa lebih cepat memberi perkiraan harga atau menjadwalkan pengukuran.
+              </p>
+
+              <form id="wa-form" class="mt-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="input-nama" class="block text-xs font-semibold text-steel mb-1.5">Nama Anda</label>
+                    <input
+                      id="input-nama"
+                      type="text"
+                      placeholder="Contoh: Pak Budi"
+                      class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm text-iron focus:outline-none focus:ring-2 focus:ring-iron/20 focus:border-iron"
+                    />
+                  </div>
+                  <div>
+                    <label for="input-lokasi" class="block text-xs font-semibold text-steel mb-1.5">Lokasi / Desa / Kecamatan</label>
+                    <input
+                      id="input-lokasi"
+                      type="text"
+                      placeholder="Contoh: Prigen / Pandaan"
+                      class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm text-iron focus:outline-none focus:ring-2 focus:ring-iron/20 focus:border-iron"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="input-layanan" class="block text-xs font-semibold text-steel mb-1.5">Jenis Pengerjaan</label>
+                    <select
+                      id="input-layanan"
+                      class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm text-iron bg-white focus:outline-none focus:ring-2 focus:ring-iron/20 focus:border-iron"
+                    >
+                      <option value="Pagar Minimalis">Pagar Minimalis</option>
+                      <option value="Pintu Minimalis">Pintu Minimalis</option>
+                      <option value="Kanopi">Kanopi</option>
+                      <option value="Balkon">Balkon</option>
+                      <option value="Pintu Lipat">Pintu Lipat</option>
+                      <option value="Tralis">Tralis</option>
+                      <option value="Railing Tangga">Railing Tangga</option>
+                      <option value="Dipan / Ranjang Besi">Dipan / Ranjang Besi</option>
+                      <option value="Lemari Kaca Rangka Besi">Lemari Kaca Rangka Besi</option>
+                      <option value="Kursi dan Meja Besi">Kursi dan Meja Besi</option>
+                      <option value="Konstruksi Baja CNP">Konstruksi Baja CNP</option>
+                      <option value="Baja Ringan">Baja Ringan</option>
+                      <option value="Pengerjaan Besi Lainnya (Custom)">Pengerjaan Besi Lainnya (Custom)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="input-ukuran" class="block text-xs font-semibold text-steel mb-1.5">Perkiraan Ukuran (Opsional)</label>
+                    <input
+                      id="input-ukuran"
+                      type="text"
+                      placeholder="Contoh: Panjang 4m x Tinggi 1,5m"
+                      class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm text-iron focus:outline-none focus:ring-2 focus:ring-iron/20 focus:border-iron"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="input-catatan" class="block text-xs font-semibold text-steel mb-1.5">Catatan Tambahan (Opsional)</label>
+                  <textarea
+                    id="input-catatan"
+                    rows="3"
+                    placeholder="Contoh: Warna hitam doff, ingin pakai motif kayu, atau minta dijadwalkan survey hari Sabtu."
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm text-iron focus:outline-none focus:ring-2 focus:ring-iron/20 focus:border-iron resize-none"
+                  ></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                  <button
+                    type="submit"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-wa hover:bg-waDark text-white px-5 py-3 rounded-lg font-semibold text-sm transition-colors"
+                  >
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406.016.594.016.188 0 .453-.078.703.531.266.625.891 2.172.969 2.328.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.156-.313.313-.141.609.172.297.781 1.297 1.688 2.094 1.156 1.031 2.141 1.359 2.438 1.5.297.141.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.156.5.219.563.344.078.125.078.719-.172 1.422z"/></svg>
+                    Kirim ke WhatsApp
+                  </button>
+                  <button
+                    id="copy-wa-btn"
+                    type="button"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-stone-100 hover:bg-stone-200 text-iron px-5 py-3 rounded-lg font-semibold text-sm transition-colors"
+                  >
+                    Salin Teks Pesan
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Live Preview -->
+            <div class="lg:col-span-5 bg-stonebg border-t lg:border-t-0 lg:border-l border-stone-200 p-5 sm:p-8 lg:p-10 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-1 mb-3">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-steel">Pratinjau Pesan WhatsApp</span>
+                  <span class="text-xs text-steel">Ke: 0812-3298-8116</span>
+                </div>
+                <div class="bg-white border border-stone-200 rounded-xl p-4 text-sm text-steel whitespace-pre-line break-words leading-relaxed" id="wa-preview"></div>
+              </div>
+              <div class="mt-6 pt-5 border-t border-stone-200 text-xs text-steel leading-relaxed">
+                Punya foto contoh model sendiri atau sketsa ukuran? Anda bisa langsung mengirim fotonya setelah jendela chat WhatsApp terbuka.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lokasi & Jam Operasional -->
+    <section id="lokasi" class="py-14 sm:py-16 bg-white border-t border-stone-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-brand">Lokasi Bengkel</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-iron">Kunjungi atau Hubungi Kami</h2>
+            <p class="text-steel text-sm sm:text-base leading-relaxed">
+              Bengkel kami berlokasi di Bulukandang, Prigen, Pasuruan. Silakan mampir langsung pada jam operasional atau hubungi WhatsApp terlebih dahulu sebelum berkunjung.
+            </p>
+
+            <div class="pt-2 flex flex-col sm:flex-row flex-wrap gap-3">
+              <a
+                href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJmdlMVRHX1y0RcsogW0MIIC0?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 bg-iron hover:bg-stone-800 text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+                Buka di Google Maps
+              </a>
+              <button
+                id="copy-address-btn"
+                type="button"
+                class="inline-flex items-center justify-center gap-2 bg-white hover:bg-stone-50 text-iron border border-stone-300 px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors"
+              >
+                Salin Alamat
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-xl bg-stonebg border border-stone-200 sm:col-span-2">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-steel">Alamat Lengkap</h3>
+              <p class="text-iron font-medium text-sm sm:text-base mt-1.5 leading-relaxed">
+                Jalan Dusun Tegalan Kandangan RT.01 RW.06, Bulukandang, Kec. Prigen, Kab. Pasuruan, Jawa Timur 67157
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-stonebg border border-stone-200">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-steel">Jam Operasional</h3>
+              <ul class="mt-2 space-y-1 text-sm text-iron">
+                <li class="flex justify-between gap-2">
+                  <span class="text-steel">Senin – Sabtu</span>
+                  <span class="font-semibold">07.00 – 18.00 WIB</span>
+                </li>
+                <li class="flex justify-between gap-2">
+                  <span class="text-steel">Minggu</span>
+                  <span class="font-semibold text-brand">Tutup</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="p-5 rounded-xl bg-stonebg border border-stone-200">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-steel">Kontak &amp; Profil Maps</h3>
+              <div class="mt-2 space-y-1.5 text-sm">
+                <p>
+                  <a
+                    href="https://wa.me/6281232988116"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-iron hover:text-wa font-semibold transition-colors"
+                  >
+                    WA / Telp: 0812-3298-8116
+                  </a>
+                </p>
+                <p class="text-steel text-xs">
+                  Terdaftar di Google Maps (Bengkel Las Listrik Aditya Welding)
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-iron text-stone-300 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="text-center lg:text-left">
+        <span class="font-semibold text-white">Bengkel Las Listrik Aditya Welding</span>
+        <span class="text-stone-400"> &mdash; Bulukandang, Prigen, Pasuruan</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-stone-400">
+        <a href="#layanan" class="hover:text-white transition-colors">Layanan</a>
+        <a href="#cara-pesan" class="hover:text-white transition-colors">Cara Pesan</a>
+        <a href="#konsultasi" class="hover:text-white transition-colors">Tanya Harga</a>
+        <a href="#lokasi" class="hover:text-white transition-colors">Lokasi</a>
+        <a
+          href="https://wa.me/6281232988116"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-white transition-colors"
+        >
+          0812-3298-8116
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Service Detail Modal -->
+  <div
+    id="service-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/60"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-xl border border-stone-200">
+      <div class="relative aspect-square max-h-60 sm:max-h-80 w-full bg-stone-100 overflow-hidden">
+        <img id="modal-img" alt="" class="w-full h-full object-cover" />
+        <button
+          id="modal-close-btn"
+          type="button"
+          class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-iron flex items-center justify-center shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-iron/30"
+          aria-label="Tutup detail layanan"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="p-5 sm:p-6 space-y-4">
+        <div>
+          <span id="modal-category" class="inline-block text-[11px] font-semibold uppercase tracking-wider text-brand bg-red-50 px-2.5 py-0.5 rounded"></span>
+          <h3 id="modal-title" class="text-xl font-bold text-iron mt-1.5"></h3>
+          <p id="modal-desc" class="text-steel text-sm mt-2 leading-relaxed"></p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-stonebg border border-stone-200 text-xs text-steel">
+          <strong class="text-iron">Opsi Custom:</strong> <span id="modal-custom"></span>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <a
+            id="modal-wa-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 inline-flex items-center justify-center gap-2 bg-wa hover:bg-waDark text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
+          >
+            Tanya Harga via WhatsApp
+          </a>
+          <button
+            id="modal-fill-form-btn"
+            type="button"
+            class="inline-flex items-center justify-center bg-stone-100 hover:bg-stone-200 text-iron px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
+          >
+            Isi di Form
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-40 right-4 sm:right-6 max-w-[calc(100vw-2rem)] z-50 hidden bg-iron text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-lg shadow-lg"
+  >
+    Tersalin ke clipboard
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/6281232988116?text=Halo%20Aditya%20Welding%2C%20saya%20ingin%20konsultasi%20jasa%20las%20listrik."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat WhatsApp Aditya Welding"
+    class="fixed bottom-24 right-4 sm:right-6 z-40 inline-flex items-center gap-2 bg-wa hover:bg-waDark text-white px-3.5 sm:px-4 py-3 rounded-full shadow-md transition-colors text-sm font-semibold"
+  >
+    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406.016.594.016.188 0 .453-.078.703.531.266.625.891 2.172.969 2.328.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.156-.313.313-.141.609.172.297.781 1.297 1.688 2.094 1.156 1.031 2.141 1.359 2.438 1.5.297.141.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.156.5.219.563.344.078.125.078.719-.172 1.422z"/></svg>
+    <span class="hidden sm:inline">Chat WA</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>

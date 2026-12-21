@@ -1,0 +1,9 @@
+# Folder referensi & aset mentah yang tidak dipakai di produksi GitHub Pages
+_referensi/
+asset/Asset_Maps/
+asset/Aditya_Welding.jpg
+asset/Asset_Web/
+
+# File sistem / editor
+.DS_Store
+Thumbs.db
