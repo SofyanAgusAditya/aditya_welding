@@ -131,8 +131,11 @@ const modalFillFormBtn = document.getElementById('modal-fill-form-btn');
 
 const mobileMenuBtn = document.getElementById('mobile-menu-btn');
 const mobileMenu = document.getElementById('mobile-menu');
+const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
+const mobileMenuWaLink = document.getElementById('mobile-menu-wa-link');
 const iconMenu = document.getElementById('icon-menu');
 const iconClose = document.getElementById('icon-close');
+const floatingWaBtn = document.getElementById('floating-wa-btn');
 
 const waForm = document.getElementById('wa-form');
 const inputNama = document.getElementById('input-nama');
@@ -144,6 +147,22 @@ const waPreview = document.getElementById('wa-preview');
 const copyWaBtn = document.getElementById('copy-wa-btn');
 const copyAddressBtn = document.getElementById('copy-address-btn');
 const toastEl = document.getElementById('toast');
+
+const layananPickerWrapper = document.getElementById('layanan-picker-wrapper');
+const layananTrigger = document.getElementById('layanan-trigger');
+const layananTriggerText = document.getElementById('layanan-trigger-text');
+const layananTriggerChevron = document.getElementById('layanan-trigger-chevron');
+const layananBackdrop = document.getElementById('layanan-backdrop');
+const layananPanel = document.getElementById('layanan-panel');
+const layananCloseBtn = document.getElementById('layanan-close-btn');
+const layananListbox = document.getElementById('layanan-listbox');
+const pickerOptions = Array.from(document.querySelectorAll('.picker-option'));
+
+const mqDesktopPicker = window.matchMedia('(min-width: 640px)');
+const mqDesktopNav = window.matchMedia('(min-width: 768px)');
+
+const OPTION_ACTIVE_CLASSES = ['bg-stone-100', 'text-iron', 'font-semibold'];
+const OPTION_INACTIVE_CLASSES = ['text-steel', 'font-normal', 'hover:bg-stone-50', 'hover:text-iron'];
 
 function showToast(message) {
   toastEl.textContent = message;
@@ -211,6 +230,111 @@ function renderServices() {
   `).join('');
 }
 
+function syncOverlayState() {
+  const isModalOpen = !serviceModal.classList.contains('hidden');
+  const isMobileMenuOpen = mobileMenu.classList.contains('is-open');
+  const isPickerOpen = layananPanel.classList.contains('is-open');
+  const isMobileSheetOpen = isPickerOpen && !mqDesktopPicker.matches;
+  const shouldLockScroll = isModalOpen || isMobileMenuOpen || isMobileSheetOpen;
+
+  document.documentElement.classList.toggle('overflow-hidden', shouldLockScroll);
+  document.body.classList.toggle('overflow-hidden', shouldLockScroll);
+
+  if (floatingWaBtn) {
+    floatingWaBtn.classList.toggle('opacity-0', shouldLockScroll);
+    floatingWaBtn.classList.toggle('pointer-events-none', shouldLockScroll);
+    floatingWaBtn.classList.toggle('translate-y-2', shouldLockScroll);
+    floatingWaBtn.setAttribute('aria-hidden', String(shouldLockScroll));
+    if (shouldLockScroll) {
+      floatingWaBtn.setAttribute('tabindex', '-1');
+    } else {
+      floatingWaBtn.removeAttribute('tabindex');
+    }
+  }
+}
+
+function openMobileMenu() {
+  if (layananPanel.classList.contains('is-open')) {
+    closeServicePicker(false);
+  }
+  mobileMenu.classList.add('is-open');
+  mobileMenuBackdrop.classList.add('is-open');
+  mobileMenu.setAttribute('aria-hidden', 'false');
+  mobileMenuBtn.setAttribute('aria-expanded', 'true');
+  mobileMenuBtn.setAttribute('aria-label', 'Tutup menu navigasi');
+  iconMenu.classList.add('hidden');
+  iconClose.classList.remove('hidden');
+  syncOverlayState();
+}
+
+function closeMobileMenu(restoreFocus = false) {
+  mobileMenu.classList.remove('is-open');
+  mobileMenuBackdrop.classList.remove('is-open');
+  mobileMenu.setAttribute('aria-hidden', 'true');
+  mobileMenuBtn.setAttribute('aria-expanded', 'false');
+  mobileMenuBtn.setAttribute('aria-label', 'Buka menu navigasi');
+  iconMenu.classList.remove('hidden');
+  iconClose.classList.add('hidden');
+  syncOverlayState();
+  if (restoreFocus) {
+    mobileMenuBtn.focus();
+  }
+}
+
+function setSelectedService(value) {
+  const matched = pickerOptions.find((opt) => opt.dataset.value === value) || pickerOptions[0];
+  if (!matched) return;
+  const selectedVal = matched.dataset.value;
+
+  inputLayanan.value = selectedVal;
+  layananTriggerText.textContent = selectedVal;
+
+  pickerOptions.forEach((opt) => {
+    const isActive = opt.dataset.value === selectedVal;
+    opt.setAttribute('aria-selected', String(isActive));
+    OPTION_ACTIVE_CLASSES.forEach((cls) => opt.classList.toggle(cls, isActive));
+    OPTION_INACTIVE_CLASSES.forEach((cls) => opt.classList.toggle(cls, !isActive));
+    const checkIcon = opt.querySelector('.picker-check');
+    if (checkIcon) {
+      checkIcon.classList.toggle('opacity-100', isActive);
+      checkIcon.classList.toggle('opacity-0', !isActive);
+    }
+  });
+
+  updateWaPreview();
+}
+
+function openServicePicker() {
+  if (mobileMenu.classList.contains('is-open')) {
+    closeMobileMenu(false);
+  }
+  layananPanel.classList.add('is-open');
+  layananBackdrop.classList.add('is-open');
+  layananPanel.setAttribute('aria-hidden', 'false');
+  layananTrigger.setAttribute('aria-expanded', 'true');
+  layananTriggerChevron.classList.add('rotate-180');
+  syncOverlayState();
+
+  const activeOpt = pickerOptions.find((opt) => opt.dataset.value === inputLayanan.value);
+  if (activeOpt) {
+    requestAnimationFrame(() => {
+      activeOpt.scrollIntoView({ block: 'nearest' });
+    });
+  }
+}
+
+function closeServicePicker(restoreFocus = false) {
+  layananPanel.classList.remove('is-open');
+  layananBackdrop.classList.remove('is-open');
+  layananPanel.setAttribute('aria-hidden', 'true');
+  layananTrigger.setAttribute('aria-expanded', 'false');
+  layananTriggerChevron.classList.remove('rotate-180');
+  syncOverlayState();
+  if (restoreFocus) {
+    layananTrigger.focus();
+  }
+}
+
 function openModal(serviceId, triggerEl) {
   const item = SERVICES.find((s) => s.id === serviceId);
   if (!item) return;
@@ -229,14 +353,14 @@ function openModal(serviceId, triggerEl) {
 
   serviceModal.classList.remove('hidden');
   serviceModal.classList.add('flex');
-  document.body.style.overflow = 'hidden';
+  syncOverlayState();
   modalCloseBtn.focus();
 }
 
 function closeModal(restoreFocus = true) {
   serviceModal.classList.add('hidden');
   serviceModal.classList.remove('flex');
-  document.body.style.overflow = '';
+  syncOverlayState();
   if (restoreFocus && lastFocusedCard && typeof lastFocusedCard.focus === 'function') {
     lastFocusedCard.focus();
   }
@@ -299,15 +423,23 @@ serviceModal.addEventListener('click', (e) => {
   if (e.target === serviceModal) closeModal(true);
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !serviceModal.classList.contains('hidden')) {
+  if (e.key !== 'Escape') return;
+  if (layananPanel.classList.contains('is-open')) {
+    closeServicePicker(true);
+    return;
+  }
+  if (!serviceModal.classList.contains('hidden')) {
     closeModal(true);
+    return;
+  }
+  if (mobileMenu.classList.contains('is-open')) {
+    closeMobileMenu(true);
   }
 });
 
 modalFillFormBtn.addEventListener('click', () => {
   if (currentModalService) {
-    inputLayanan.value = currentModalService.name;
-    updateWaPreview();
+    setSelectedService(currentModalService.name);
   }
   closeModal(false);
   document.getElementById('konsultasi').scrollIntoView({ behavior: 'smooth' });
@@ -315,23 +447,99 @@ modalFillFormBtn.addEventListener('click', () => {
 });
 
 mobileMenuBtn.addEventListener('click', () => {
-  const isHidden = mobileMenu.classList.contains('hidden');
-  mobileMenu.classList.toggle('hidden');
-  iconMenu.classList.toggle('hidden', isHidden);
-  iconClose.classList.toggle('hidden', !isHidden);
-  mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+  if (mobileMenu.classList.contains('is-open')) {
+    closeMobileMenu(false);
+  } else {
+    openMobileMenu();
+  }
 });
+
+mobileMenuBackdrop.addEventListener('click', () => closeMobileMenu(false));
 
 document.querySelectorAll('.mobile-nav-link').forEach((link) => {
   link.addEventListener('click', () => {
-    mobileMenu.classList.add('hidden');
-    iconMenu.classList.remove('hidden');
-    iconClose.classList.add('hidden');
-    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    closeMobileMenu(false);
   });
 });
 
-[inputNama, inputLokasi, inputLayanan, inputUkuran, inputCatatan].forEach((el) => {
+if (mobileMenuWaLink) {
+  mobileMenuWaLink.addEventListener('click', () => {
+    closeMobileMenu(false);
+  });
+}
+
+mqDesktopNav.addEventListener('change', (e) => {
+  if (e.matches && mobileMenu.classList.contains('is-open')) {
+    closeMobileMenu(false);
+  }
+});
+
+layananTrigger.addEventListener('click', () => {
+  if (layananPanel.classList.contains('is-open')) {
+    closeServicePicker(false);
+  } else {
+    openServicePicker();
+  }
+});
+
+layananTrigger.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (!layananPanel.classList.contains('is-open')) {
+      openServicePicker();
+    }
+    const currentIndex = pickerOptions.findIndex((opt) => opt.dataset.value === inputLayanan.value);
+    const fallbackIndex = e.key === 'ArrowDown' ? 0 : pickerOptions.length - 1;
+    const targetOpt = pickerOptions[currentIndex >= 0 ? currentIndex : fallbackIndex];
+    if (targetOpt) targetOpt.focus();
+  }
+});
+
+layananListbox.addEventListener('click', (e) => {
+  const optionBtn = e.target.closest('.picker-option');
+  if (!optionBtn) return;
+  setSelectedService(optionBtn.dataset.value);
+  closeServicePicker(true);
+});
+
+layananListbox.addEventListener('keydown', (e) => {
+  const currentOpt = e.target.closest('.picker-option');
+  if (!currentOpt) return;
+  const idx = pickerOptions.indexOf(currentOpt);
+  if (idx === -1) return;
+
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    const next = pickerOptions[(idx + 1) % pickerOptions.length];
+    next.focus();
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    const prev = pickerOptions[(idx - 1 + pickerOptions.length) % pickerOptions.length];
+    prev.focus();
+  } else if (e.key === 'Home') {
+    e.preventDefault();
+    pickerOptions[0].focus();
+  } else if (e.key === 'End') {
+    e.preventDefault();
+    pickerOptions[pickerOptions.length - 1].focus();
+  }
+});
+
+layananCloseBtn.addEventListener('click', () => closeServicePicker(true));
+layananBackdrop.addEventListener('click', () => closeServicePicker(true));
+
+document.addEventListener('click', (e) => {
+  if (!layananPanel.classList.contains('is-open')) return;
+  if (!layananPickerWrapper.contains(e.target)) {
+    closeServicePicker(false);
+  }
+});
+
+mqDesktopPicker.addEventListener('change', () => {
+  syncOverlayState();
+});
+
+[inputNama, inputLokasi, inputUkuran, inputCatatan].forEach((el) => {
   el.addEventListener('input', updateWaPreview);
   el.addEventListener('change', updateWaPreview);
 });
@@ -353,4 +561,5 @@ copyAddressBtn.addEventListener('click', () => {
 
 // Init
 renderServices();
-updateWaPreview();
+setSelectedService(inputLayanan.value || 'Pagar Minimalis');
+syncOverlayState();

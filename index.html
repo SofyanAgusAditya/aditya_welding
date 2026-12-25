@@ -39,7 +39,7 @@
 <body class="antialiased selection:bg-red-100 selection:text-red-900">
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-40 bg-white border-b border-stone-200">
+  <header class="sticky top-0 z-50 bg-white border-b border-stone-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 gap-3">
         <a href="#beranda" class="flex items-center gap-2.5 min-w-0">
@@ -75,37 +75,113 @@
         <button
           id="mobile-menu-btn"
           type="button"
-          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-iron hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-iron/20"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 -mr-1.5 rounded-xl border-0 text-iron hover:bg-stone-100 active:bg-stone-200/75 active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-iron/20"
           aria-label="Buka menu navigasi"
           aria-controls="mobile-menu"
           aria-expanded="false"
         >
-          <svg id="icon-menu" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          <svg id="icon-menu" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6.5h16M4 12h16M4 17.5h16" />
           </svg>
-          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Dropdown -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-stone-200 px-4 pt-2 pb-4 space-y-1">
-      <a href="#layanan" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-steel hover:text-iron hover:bg-stone-100">Layanan</a>
-      <a href="#cara-pesan" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-steel hover:text-iron hover:bg-stone-100">Cara Pesan</a>
-      <a href="#konsultasi" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-steel hover:text-iron hover:bg-stone-100">Tanya Harga</a>
-      <a href="#lokasi" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-steel hover:text-iron hover:bg-stone-100">Lokasi &amp; Jam Buka</a>
-      <a
-        href="https://wa.me/6281232988116?text=Halo%20Aditya%20Welding%2C%20saya%20ingin%20tanya%20mengenai%20jasa%20las%20listrik."
-        target="_blank"
-        rel="noopener noreferrer"
-        class="mt-2 flex items-center justify-center gap-2 bg-wa hover:bg-waDark text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
-      >
-        Chat WhatsApp (0812-3298-8116)
-      </a>
+    <!-- Mobile Overlay Menu Panel -->
+    <div
+      id="mobile-menu"
+      class="mobile-menu-panel md:hidden bg-white rounded-b-2xl shadow-lg border-b border-stone-200/80 overflow-hidden max-h-[calc(100dvh-4rem)] overflow-y-auto"
+      aria-hidden="true"
+    >
+      <nav aria-label="Navigasi mobile" class="divide-y divide-stone-100 px-4 py-1.5">
+        <a
+          href="#layanan"
+          class="mobile-nav-link py-3.5 px-1.5 text-[15px] font-medium text-iron hover:text-brand active:bg-stone-50 transition-colors flex items-center justify-between gap-3"
+        >
+          <span class="flex items-center gap-3 min-w-0">
+            <svg class="w-5 h-5 text-steel shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+            </svg>
+            <span>Layanan</span>
+          </span>
+          <svg class="w-4 h-4 text-stone-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+          </svg>
+        </a>
+
+        <a
+          href="#cara-pesan"
+          class="mobile-nav-link py-3.5 px-1.5 text-[15px] font-medium text-iron hover:text-brand active:bg-stone-50 transition-colors flex items-center justify-between gap-3"
+        >
+          <span class="flex items-center gap-3 min-w-0">
+            <svg class="w-5 h-5 text-steel shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Cara Pesan</span>
+          </span>
+          <svg class="w-4 h-4 text-stone-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+          </svg>
+        </a>
+
+        <a
+          href="#konsultasi"
+          class="mobile-nav-link py-3.5 px-1.5 text-[15px] font-medium text-iron hover:text-brand active:bg-stone-50 transition-colors flex items-center justify-between gap-3"
+        >
+          <span class="flex items-center gap-3 min-w-0">
+            <svg class="w-5 h-5 text-steel shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
+            </svg>
+            <span>Tanya Harga</span>
+          </span>
+          <svg class="w-4 h-4 text-stone-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+          </svg>
+        </a>
+
+        <a
+          href="#lokasi"
+          class="mobile-nav-link py-3.5 px-1.5 text-[15px] font-medium text-iron hover:text-brand active:bg-stone-50 transition-colors flex items-center justify-between gap-3"
+        >
+          <span class="flex items-center gap-3 min-w-0">
+            <svg class="w-5 h-5 text-steel shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+            </svg>
+            <span>Lokasi &amp; Jam Buka</span>
+          </span>
+          <svg class="w-4 h-4 text-stone-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+          </svg>
+        </a>
+      </nav>
+
+      <div class="bg-stonebg/80 border-t border-stone-200/80 px-4 pt-3.5 pb-4 space-y-3">
+        <div class="flex items-center justify-center gap-1.5 text-xs font-medium text-steel">
+          <svg class="w-3.5 h-3.5 text-stone-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Senin – Sabtu &bull; 07.00 – 18.00 WIB</span>
+        </div>
+        <a
+          id="mobile-menu-wa-link"
+          href="https://wa.me/6281232988116?text=Halo%20Aditya%20Welding%2C%20saya%20ingin%20tanya%20mengenai%20jasa%20las%20listrik."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-center gap-2 w-full bg-wa hover:bg-waDark active:bg-waDark text-white px-4 py-3 rounded-xl text-sm font-semibold shadow-sm transition-colors"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406.016.594.016.188 0 .453-.078.703.531.266.625.891 2.172.969 2.328.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.156-.313.313-.141.609.172.297.781 1.297 1.688 2.094 1.156 1.031 2.141 1.359 2.438 1.5.297.141.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.156.5.219.563.344.078.125.078.719-.172 1.422z"/></svg>
+          Chat WhatsApp (0812-3298-8116)
+        </a>
+      </div>
     </div>
   </header>
+
+  <!-- Mobile Navbar Backdrop -->
+  <div id="mobile-menu-backdrop" class="mobile-menu-backdrop md:hidden z-40 bg-iron/45" aria-hidden="true"></div>
 
   <main>
     <!-- Hero Section -->
@@ -322,10 +398,10 @@
     <!-- Form Konsultasi Cepat ke WhatsApp -->
     <section id="konsultasi" class="py-14 sm:py-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm">
+        <div class="bg-white rounded-2xl border border-stone-200 shadow-sm">
           <div class="grid grid-cols-1 lg:grid-cols-12">
             <!-- Form -->
-            <div class="lg:col-span-7 p-5 sm:p-8 lg:p-10">
+            <div class="lg:col-span-7 p-5 sm:p-8 lg:p-10 rounded-t-2xl lg:rounded-tr-none lg:rounded-l-2xl">
               <span class="text-xs font-semibold uppercase tracking-wider text-brand">Tanya Estimasi Harga</span>
               <h2 class="text-2xl sm:text-3xl font-bold text-iron mt-1">Kirim Detail Pesanan ke WhatsApp</h2>
               <p class="text-steel text-sm mt-2">
@@ -356,25 +432,137 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label for="input-layanan" class="block text-xs font-semibold text-steel mb-1.5">Jenis Pengerjaan</label>
-                    <select
-                      id="input-layanan"
-                      class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm text-iron bg-white focus:outline-none focus:ring-2 focus:ring-iron/20 focus:border-iron"
-                    >
-                      <option value="Pagar Minimalis">Pagar Minimalis</option>
-                      <option value="Pintu Minimalis">Pintu Minimalis</option>
-                      <option value="Kanopi">Kanopi</option>
-                      <option value="Balkon">Balkon</option>
-                      <option value="Pintu Lipat">Pintu Lipat</option>
-                      <option value="Tralis">Tralis</option>
-                      <option value="Railing Tangga">Railing Tangga</option>
-                      <option value="Dipan / Ranjang Besi">Dipan / Ranjang Besi</option>
-                      <option value="Lemari Kaca Rangka Besi">Lemari Kaca Rangka Besi</option>
-                      <option value="Kursi dan Meja Besi">Kursi dan Meja Besi</option>
-                      <option value="Konstruksi Baja CNP">Konstruksi Baja CNP</option>
-                      <option value="Baja Ringan">Baja Ringan</option>
-                      <option value="Pengerjaan Besi Lainnya (Custom)">Pengerjaan Besi Lainnya (Custom)</option>
-                    </select>
+                    <label id="layanan-label" for="layanan-trigger" class="block text-xs font-semibold text-steel mb-1.5">Jenis Pengerjaan</label>
+                    <div id="layanan-picker-wrapper" class="relative">
+                      <input type="hidden" id="input-layanan" name="layanan" value="Pagar Minimalis" />
+
+                      <button
+                        id="layanan-trigger"
+                        type="button"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-controls="layanan-listbox"
+                        aria-labelledby="layanan-label layanan-trigger-text"
+                        class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm text-iron bg-white hover:border-stone-400 focus:outline-none focus:ring-2 focus:ring-iron/20 focus:border-iron transition-colors flex items-center justify-between gap-2 text-left"
+                      >
+                        <span id="layanan-trigger-text" class="truncate">Pagar Minimalis</span>
+                        <svg id="layanan-trigger-chevron" class="w-4 h-4 text-steel shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                        </svg>
+                      </button>
+
+                      <!-- Mobile Bottom Sheet Backdrop -->
+                      <div id="layanan-backdrop" class="picker-backdrop sm:hidden z-[60] bg-iron/45" aria-hidden="true"></div>
+
+                      <!-- Picker Panel: Bottom Sheet (<640px) & Dropdown (>=640px) -->
+                      <div
+                        id="layanan-panel"
+                        class="picker-panel z-[70] sm:z-30 bg-white rounded-t-2xl sm:rounded-xl border-t sm:border border-stone-200 shadow-2xl sm:shadow-lg max-h-[82dvh] sm:max-h-72 sm:mt-1.5 flex flex-col overflow-hidden"
+                        aria-hidden="true"
+                      >
+                        <!-- Mobile Sheet Header -->
+                        <div class="sm:hidden shrink-0 border-b border-stone-200 pt-2.5 pb-3 px-4">
+                          <div class="w-10 h-1 rounded-full bg-stone-300 mx-auto mb-3" aria-hidden="true"></div>
+                          <div class="flex items-center justify-between gap-3">
+                            <span id="layanan-sheet-title" class="text-base font-bold text-iron">Pilih Jenis Pengerjaan</span>
+                            <button
+                              id="layanan-close-btn"
+                              type="button"
+                              aria-label="Tutup pilihan jenis pengerjaan"
+                              class="w-8 h-8 -mr-1 rounded-full text-steel hover:text-iron hover:bg-stone-100 active:bg-stone-200/75 flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-iron/20"
+                            >
+                              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                              </svg>
+                            </button>
+                          </div>
+                        </div>
+
+                        <!-- Grouped Options Listbox -->
+                        <div
+                          id="layanan-listbox"
+                          role="listbox"
+                          aria-labelledby="layanan-label"
+                          class="picker-listbox flex-1 overflow-y-auto overscroll-contain p-2 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-1.5"
+                        >
+                          <div role="group" aria-labelledby="picker-group-eksterior">
+                            <div id="picker-group-eksterior" class="px-3 pt-1.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+                              Eksterior &amp; Pagar
+                            </div>
+                            <button type="button" role="option" data-value="Pagar Minimalis" aria-selected="true" class="picker-option w-full px-3 py-2.5 sm:py-2 rounded-lg text-sm flex items-center justify-between gap-3 text-left transition-colors bg-stone-100 text-iron font-semibold">
+                              <span>Pagar Minimalis</span>
+                              <svg class="picker-check w-4 h-4 shrink-0 text-brand transition-opacity opacity-100" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                            </button>
+                            <button type="button" role="option" data-value="Pintu Minimalis" aria-selected="false" class="picker-option w-full px-3 py-2.5 sm:py-2 rounded-lg text-sm flex items-center justify-between gap-3 text-left transition-colors text-steel font-normal hover:bg-stone-50 hover:text-iron">
+                              <span>Pintu Minimalis</span>
+                              <svg class="picker-check w-4 h-4 shrink-0 text-brand transition-opacity opacity-0" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                            </button>
+                            <button type="button" role="option" data-value="Kanopi" aria-selected="false" class="picker-option w-full px-3 py-2.5 sm:py-2 rounded-lg text-sm flex items-center justify-between gap-3 text-left transition-colors text-steel font-normal hover:bg-stone-50 hover:text-iron">
+                              <span>Kanopi</span>
+                              <svg class="picker-check w-4 h-4 shrink-0 text-brand transition-opacity opacity-0" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                            </button>
+                            <button type="button" role="option" data-value="Balkon" aria-selected="false" class="picker-option w-full px-3 py-2.5 sm:py-2 rounded-lg text-sm flex items-center justify-between gap-3 text-left transition-colors text-steel font-normal hover:bg-stone-50 hover:text-iron">
+                              <span>Balkon</span>
+                              <svg class="picker-check w-4 h-4 shrink-0 text-brand transition-opacity opacity-0" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                            </button>
+                            <button type="button" role="option" data-value="Pintu Lipat" aria-selected="false" class="picker-option w-full px-3 py-2.5 sm:py-2 rounded-lg text-sm flex items-center justify-between gap-3 text-left transition-colors text-steel font-normal hover:bg-stone-50 hover:text-iron">
+                              <span>Pintu Lipat</span>
+                              <svg class="picker-check w-4 h-4 shrink-0 text-brand transition-opacity opacity-0" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                            </button>
+                            <button type="button" role="option" data-value="Tralis" aria-selected="false" class="picker-option w-full px-3 py-2.5 sm:py-2 rounded-lg text-sm flex items-center justify-between gap-3 text-left transition-colors text-steel font-normal hover:bg-stone-50 hover:text-iron">
+                              <span>Tralis</span>
+                              <svg class="picker-check w-4 h-4 shrink-0 text-brand transition-opacity opacity-0" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                            </button>
+                          </div>
+
+                          <div role="group" aria-labelledby="picker-group-interior" class="border-t border-stone-100 mt-1.5 pt-1.5">
+                            <div id="picker-group-interior" class="px-3 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+                              Interior &amp; Furnitur
+                            </div>
+                            <button type="button" role="option" data-value="Railing Tangga" aria-selected="false" class="picker-option w-full px-3 py-2.5 sm:py-2 rounded-lg text-sm flex items-center justify-between gap-3 text-left transition-colors text-steel font-normal hover:bg-stone-50 hover:text-iron">
+                              <span>Railing Tangga</span>
+                              <svg class="picker-check w-4 h-4 shrink-0 text-brand transition-opacity opacity-0" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                            </button>
+                            <button type="button" role="option" data-value="Dipan / Ranjang Besi" aria-selected="false" class="picker-option w-full px-3 py-2.5 sm:py-2 rounded-lg text-sm flex items-center justify-between gap-3 text-left transition-colors text-steel font-normal hover:bg-stone-50 hover:text-iron">
+                              <span>Dipan / Ranjang Besi</span>
+                              <svg class="picker-check w-4 h-4 shrink-0 text-brand transition-opacity opacity-0" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                            </button>
+                            <button type="button" role="option" data-value="Lemari Kaca Rangka Besi" aria-selected="false" class="picker-option w-full px-3 py-2.5 sm:py-2 rounded-lg text-sm flex items-center justify-between gap-3 text-left transition-colors text-steel font-normal hover:bg-stone-50 hover:text-iron">
+                              <span>Lemari Kaca Rangka Besi</span>
+                              <svg class="picker-check w-4 h-4 shrink-0 text-brand transition-opacity opacity-0" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                            </button>
+                            <button type="button" role="option" data-value="Kursi dan Meja Besi" aria-selected="false" class="picker-option w-full px-3 py-2.5 sm:py-2 rounded-lg text-sm flex items-center justify-between gap-3 text-left transition-colors text-steel font-normal hover:bg-stone-50 hover:text-iron">
+                              <span>Kursi dan Meja Besi</span>
+                              <svg class="picker-check w-4 h-4 shrink-0 text-brand transition-opacity opacity-0" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                            </button>
+                          </div>
+
+                          <div role="group" aria-labelledby="picker-group-konstruksi" class="border-t border-stone-100 mt-1.5 pt-1.5">
+                            <div id="picker-group-konstruksi" class="px-3 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+                              Konstruksi Baja
+                            </div>
+                            <button type="button" role="option" data-value="Konstruksi Baja CNP" aria-selected="false" class="picker-option w-full px-3 py-2.5 sm:py-2 rounded-lg text-sm flex items-center justify-between gap-3 text-left transition-colors text-steel font-normal hover:bg-stone-50 hover:text-iron">
+                              <span>Konstruksi Baja CNP</span>
+                              <svg class="picker-check w-4 h-4 shrink-0 text-brand transition-opacity opacity-0" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                            </button>
+                            <button type="button" role="option" data-value="Baja Ringan" aria-selected="false" class="picker-option w-full px-3 py-2.5 sm:py-2 rounded-lg text-sm flex items-center justify-between gap-3 text-left transition-colors text-steel font-normal hover:bg-stone-50 hover:text-iron">
+                              <span>Baja Ringan</span>
+                              <svg class="picker-check w-4 h-4 shrink-0 text-brand transition-opacity opacity-0" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                            </button>
+                          </div>
+
+                          <div role="group" aria-labelledby="picker-group-lainnya" class="border-t border-stone-100 mt-1.5 pt-1.5">
+                            <div id="picker-group-lainnya" class="px-3 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+                              Lainnya
+                            </div>
+                            <button type="button" role="option" data-value="Pengerjaan Besi Lainnya (Custom)" aria-selected="false" class="picker-option w-full px-3 py-2.5 sm:py-2 rounded-lg text-sm flex items-center justify-between gap-3 text-left transition-colors text-steel font-normal hover:bg-stone-50 hover:text-iron">
+                              <span>Pengerjaan Besi Lainnya (Custom)</span>
+                              <svg class="picker-check w-4 h-4 shrink-0 text-brand transition-opacity opacity-0" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                   <div>
                     <label for="input-ukuran" class="block text-xs font-semibold text-steel mb-1.5">Perkiraan Ukuran (Opsional)</label>
@@ -417,7 +605,7 @@
             </div>
 
             <!-- Live Preview -->
-            <div class="lg:col-span-5 bg-stonebg border-t lg:border-t-0 lg:border-l border-stone-200 p-5 sm:p-8 lg:p-10 flex flex-col justify-between">
+            <div class="lg:col-span-5 bg-stonebg border-t lg:border-t-0 lg:border-l border-stone-200 p-5 sm:p-8 lg:p-10 flex flex-col justify-between rounded-b-2xl lg:rounded-bl-none lg:rounded-r-2xl">
               <div>
                 <div class="flex flex-wrap items-center justify-between gap-1 mb-3">
                   <span class="text-xs font-semibold uppercase tracking-wider text-steel">Pratinjau Pesan WhatsApp</span>
@@ -538,7 +726,7 @@
   <!-- Service Detail Modal -->
   <div
     id="service-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/60"
+    class="fixed inset-0 z-[60] hidden items-center justify-center p-3 sm:p-4 bg-black/60"
     role="dialog"
     aria-modal="true"
     aria-labelledby="modal-title"
@@ -591,18 +779,19 @@
     id="toast"
     role="status"
     aria-live="polite"
-    class="fixed bottom-40 right-4 sm:right-6 max-w-[calc(100vw-2rem)] z-50 hidden bg-iron text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-lg shadow-lg"
+    class="fixed bottom-40 right-4 sm:right-6 max-w-[calc(100vw-2rem)] z-[80] hidden bg-iron text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-lg shadow-lg"
   >
     Tersalin ke clipboard
   </div>
 
   <!-- Floating WhatsApp Button -->
   <a
+    id="floating-wa-btn"
     href="https://wa.me/6281232988116?text=Halo%20Aditya%20Welding%2C%20saya%20ingin%20konsultasi%20jasa%20las%20listrik."
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Chat WhatsApp Aditya Welding"
-    class="fixed bottom-24 right-4 sm:right-6 z-40 inline-flex items-center gap-2 bg-wa hover:bg-waDark text-white px-3.5 sm:px-4 py-3 rounded-full shadow-md transition-colors text-sm font-semibold"
+    class="fixed bottom-24 right-4 sm:right-6 z-30 inline-flex items-center gap-2 bg-wa hover:bg-waDark text-white px-3.5 sm:px-4 py-3 rounded-full shadow-md transition-all duration-200 text-sm font-semibold"
   >
     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406.016.594.016.188 0 .453-.078.703.531.266.625.891 2.172.969 2.328.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.156-.313.313-.141.609.172.297.781 1.297 1.688 2.094 1.156 1.031 2.141 1.359 2.438 1.5.297.141.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.156.5.219.563.344.078.125.078.719-.172 1.422z"/></svg>
     <span class="hidden sm:inline">Chat WA</span>
