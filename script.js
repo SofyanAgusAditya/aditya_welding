@@ -144,25 +144,18 @@ const inputLayanan = document.getElementById('input-layanan');
 const inputUkuran = document.getElementById('input-ukuran');
 const inputCatatan = document.getElementById('input-catatan');
 const waPreview = document.getElementById('wa-preview');
+const waSubmitLink = document.getElementById('wa-submit-link');
 const copyWaBtn = document.getElementById('copy-wa-btn');
 const copyAddressBtn = document.getElementById('copy-address-btn');
 const toastEl = document.getElementById('toast');
 
-const layananPickerWrapper = document.getElementById('layanan-picker-wrapper');
-const layananTrigger = document.getElementById('layanan-trigger');
-const layananTriggerText = document.getElementById('layanan-trigger-text');
-const layananTriggerChevron = document.getElementById('layanan-trigger-chevron');
-const layananBackdrop = document.getElementById('layanan-backdrop');
-const layananPanel = document.getElementById('layanan-panel');
-const layananCloseBtn = document.getElementById('layanan-close-btn');
-const layananListbox = document.getElementById('layanan-listbox');
-const pickerOptions = Array.from(document.querySelectorAll('.picker-option'));
+const layananChipsContainer = document.getElementById('layanan-chips');
+const serviceChips = Array.from(document.querySelectorAll('.service-chip'));
 
-const mqDesktopPicker = window.matchMedia('(min-width: 640px)');
 const mqDesktopNav = window.matchMedia('(min-width: 768px)');
 
-const OPTION_ACTIVE_CLASSES = ['bg-stone-100', 'text-iron', 'font-semibold'];
-const OPTION_INACTIVE_CLASSES = ['text-steel', 'font-normal', 'hover:bg-stone-50', 'hover:text-iron'];
+const CHIP_ACTIVE_CLASSES = ['bg-iron', 'text-white', 'border-iron', 'font-semibold'];
+const CHIP_INACTIVE_CLASSES = ['bg-white', 'border-stone-300', 'text-stone-700', 'font-medium', 'hover:bg-stone-50', 'hover:border-stone-400'];
 
 function showToast(message) {
   toastEl.textContent = message;
@@ -232,13 +225,11 @@ function renderServices() {
 
 function syncOverlayState() {
   const isModalOpen = !serviceModal.classList.contains('hidden');
-  const isMobileMenuOpen = mobileMenu.classList.contains('is-open');
-  const isPickerOpen = layananPanel.classList.contains('is-open');
-  const isMobileSheetOpen = isPickerOpen && !mqDesktopPicker.matches;
-  const shouldLockScroll = isModalOpen || isMobileMenuOpen || isMobileSheetOpen;
+  const isMobileMenuOpen = !mobileMenu.classList.contains('hidden');
+  const shouldLockScroll = isModalOpen || isMobileMenuOpen;
 
+  // Lock scroll only on <html> so <header class="sticky top-0"> stays pinned at top: 0
   document.documentElement.classList.toggle('overflow-hidden', shouldLockScroll);
-  document.body.classList.toggle('overflow-hidden', shouldLockScroll);
 
   if (floatingWaBtn) {
     floatingWaBtn.classList.toggle('opacity-0', shouldLockScroll);
@@ -254,12 +245,10 @@ function syncOverlayState() {
 }
 
 function openMobileMenu() {
-  if (layananPanel.classList.contains('is-open')) {
-    closeServicePicker(false);
-  }
-  mobileMenu.classList.add('is-open');
-  mobileMenuBackdrop.classList.add('is-open');
+  mobileMenu.classList.remove('hidden');
+  mobileMenuBackdrop.classList.remove('hidden');
   mobileMenu.setAttribute('aria-hidden', 'false');
+  mobileMenuBackdrop.setAttribute('aria-hidden', 'false');
   mobileMenuBtn.setAttribute('aria-expanded', 'true');
   mobileMenuBtn.setAttribute('aria-label', 'Tutup menu navigasi');
   iconMenu.classList.add('hidden');
@@ -268,9 +257,10 @@ function openMobileMenu() {
 }
 
 function closeMobileMenu(restoreFocus = false) {
-  mobileMenu.classList.remove('is-open');
-  mobileMenuBackdrop.classList.remove('is-open');
+  mobileMenu.classList.add('hidden');
+  mobileMenuBackdrop.classList.add('hidden');
   mobileMenu.setAttribute('aria-hidden', 'true');
+  mobileMenuBackdrop.setAttribute('aria-hidden', 'true');
   mobileMenuBtn.setAttribute('aria-expanded', 'false');
   mobileMenuBtn.setAttribute('aria-label', 'Buka menu navigasi');
   iconMenu.classList.remove('hidden');
@@ -282,62 +272,28 @@ function closeMobileMenu(restoreFocus = false) {
 }
 
 function setSelectedService(value) {
-  const matched = pickerOptions.find((opt) => opt.dataset.value === value) || pickerOptions[0];
+  const matched = serviceChips.find((chip) => chip.dataset.value === value) || serviceChips[0];
   if (!matched) return;
   const selectedVal = matched.dataset.value;
 
   inputLayanan.value = selectedVal;
-  layananTriggerText.textContent = selectedVal;
 
-  pickerOptions.forEach((opt) => {
-    const isActive = opt.dataset.value === selectedVal;
-    opt.setAttribute('aria-selected', String(isActive));
-    OPTION_ACTIVE_CLASSES.forEach((cls) => opt.classList.toggle(cls, isActive));
-    OPTION_INACTIVE_CLASSES.forEach((cls) => opt.classList.toggle(cls, !isActive));
-    const checkIcon = opt.querySelector('.picker-check');
-    if (checkIcon) {
-      checkIcon.classList.toggle('opacity-100', isActive);
-      checkIcon.classList.toggle('opacity-0', !isActive);
-    }
+  serviceChips.forEach((chip) => {
+    const isActive = chip.dataset.value === selectedVal;
+    chip.setAttribute('aria-checked', String(isActive));
+    CHIP_ACTIVE_CLASSES.forEach((cls) => chip.classList.toggle(cls, isActive));
+    CHIP_INACTIVE_CLASSES.forEach((cls) => chip.classList.toggle(cls, !isActive));
   });
 
   updateWaPreview();
 }
 
-function openServicePicker() {
-  if (mobileMenu.classList.contains('is-open')) {
-    closeMobileMenu(false);
-  }
-  layananPanel.classList.add('is-open');
-  layananBackdrop.classList.add('is-open');
-  layananPanel.setAttribute('aria-hidden', 'false');
-  layananTrigger.setAttribute('aria-expanded', 'true');
-  layananTriggerChevron.classList.add('rotate-180');
-  syncOverlayState();
-
-  const activeOpt = pickerOptions.find((opt) => opt.dataset.value === inputLayanan.value);
-  if (activeOpt) {
-    requestAnimationFrame(() => {
-      activeOpt.scrollIntoView({ block: 'nearest' });
-    });
-  }
-}
-
-function closeServicePicker(restoreFocus = false) {
-  layananPanel.classList.remove('is-open');
-  layananBackdrop.classList.remove('is-open');
-  layananPanel.setAttribute('aria-hidden', 'true');
-  layananTrigger.setAttribute('aria-expanded', 'false');
-  layananTriggerChevron.classList.remove('rotate-180');
-  syncOverlayState();
-  if (restoreFocus) {
-    layananTrigger.focus();
-  }
-}
-
 function openModal(serviceId, triggerEl) {
   const item = SERVICES.find((s) => s.id === serviceId);
   if (!item) return;
+  if (!mobileMenu.classList.contains('hidden')) {
+    closeMobileMenu(false);
+  }
   currentModalService = item;
   lastFocusedCard = triggerEl || document.activeElement;
 
@@ -385,8 +341,16 @@ function buildWaMessage() {
   return lines.join('\n');
 }
 
+function buildWaUrl(message = buildWaMessage()) {
+  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
 function updateWaPreview() {
-  waPreview.textContent = buildWaMessage();
+  const message = buildWaMessage();
+  waPreview.textContent = message;
+  if (waSubmitLink) {
+    waSubmitLink.href = buildWaUrl(message);
+  }
 }
 
 // Event Listeners
@@ -424,15 +388,11 @@ serviceModal.addEventListener('click', (e) => {
 });
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
-  if (layananPanel.classList.contains('is-open')) {
-    closeServicePicker(true);
-    return;
-  }
   if (!serviceModal.classList.contains('hidden')) {
     closeModal(true);
     return;
   }
-  if (mobileMenu.classList.contains('is-open')) {
+  if (!mobileMenu.classList.contains('hidden')) {
     closeMobileMenu(true);
   }
 });
@@ -443,11 +403,13 @@ modalFillFormBtn.addEventListener('click', () => {
   }
   closeModal(false);
   document.getElementById('konsultasi').scrollIntoView({ behavior: 'smooth' });
-  inputNama.focus({ preventScroll: true });
+  if (window.matchMedia('(pointer: fine)').matches) {
+    inputNama.focus({ preventScroll: true });
+  }
 });
 
 mobileMenuBtn.addEventListener('click', () => {
-  if (mobileMenu.classList.contains('is-open')) {
+  if (!mobileMenu.classList.contains('hidden')) {
     closeMobileMenu(false);
   } else {
     openMobileMenu();
@@ -469,75 +431,42 @@ if (mobileMenuWaLink) {
 }
 
 mqDesktopNav.addEventListener('change', (e) => {
-  if (e.matches && mobileMenu.classList.contains('is-open')) {
+  if (e.matches && !mobileMenu.classList.contains('hidden')) {
     closeMobileMenu(false);
   }
 });
 
-layananTrigger.addEventListener('click', () => {
-  if (layananPanel.classList.contains('is-open')) {
-    closeServicePicker(false);
-  } else {
-    openServicePicker();
-  }
-});
+if (layananChipsContainer) {
+  layananChipsContainer.addEventListener('click', (e) => {
+    const chip = e.target.closest('.service-chip');
+    if (!chip) return;
+    setSelectedService(chip.dataset.value);
+  });
 
-layananTrigger.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-    e.preventDefault();
-    if (!layananPanel.classList.contains('is-open')) {
-      openServicePicker();
+  layananChipsContainer.addEventListener('keydown', (e) => {
+    const currentChip = e.target.closest('.service-chip');
+    if (!currentChip) return;
+    const idx = serviceChips.indexOf(currentChip);
+    if (idx === -1) return;
+
+    let targetChip = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      targetChip = serviceChips[(idx + 1) % serviceChips.length];
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      targetChip = serviceChips[(idx - 1 + serviceChips.length) % serviceChips.length];
+    } else if (e.key === 'Home') {
+      targetChip = serviceChips[0];
+    } else if (e.key === 'End') {
+      targetChip = serviceChips[serviceChips.length - 1];
     }
-    const currentIndex = pickerOptions.findIndex((opt) => opt.dataset.value === inputLayanan.value);
-    const fallbackIndex = e.key === 'ArrowDown' ? 0 : pickerOptions.length - 1;
-    const targetOpt = pickerOptions[currentIndex >= 0 ? currentIndex : fallbackIndex];
-    if (targetOpt) targetOpt.focus();
-  }
-});
 
-layananListbox.addEventListener('click', (e) => {
-  const optionBtn = e.target.closest('.picker-option');
-  if (!optionBtn) return;
-  setSelectedService(optionBtn.dataset.value);
-  closeServicePicker(true);
-});
-
-layananListbox.addEventListener('keydown', (e) => {
-  const currentOpt = e.target.closest('.picker-option');
-  if (!currentOpt) return;
-  const idx = pickerOptions.indexOf(currentOpt);
-  if (idx === -1) return;
-
-  if (e.key === 'ArrowDown') {
-    e.preventDefault();
-    const next = pickerOptions[(idx + 1) % pickerOptions.length];
-    next.focus();
-  } else if (e.key === 'ArrowUp') {
-    e.preventDefault();
-    const prev = pickerOptions[(idx - 1 + pickerOptions.length) % pickerOptions.length];
-    prev.focus();
-  } else if (e.key === 'Home') {
-    e.preventDefault();
-    pickerOptions[0].focus();
-  } else if (e.key === 'End') {
-    e.preventDefault();
-    pickerOptions[pickerOptions.length - 1].focus();
-  }
-});
-
-layananCloseBtn.addEventListener('click', () => closeServicePicker(true));
-layananBackdrop.addEventListener('click', () => closeServicePicker(true));
-
-document.addEventListener('click', (e) => {
-  if (!layananPanel.classList.contains('is-open')) return;
-  if (!layananPickerWrapper.contains(e.target)) {
-    closeServicePicker(false);
-  }
-});
-
-mqDesktopPicker.addEventListener('change', () => {
-  syncOverlayState();
-});
+    if (targetChip) {
+      e.preventDefault();
+      targetChip.focus();
+      setSelectedService(targetChip.dataset.value);
+    }
+  });
+}
 
 [inputNama, inputLokasi, inputUkuran, inputCatatan].forEach((el) => {
   el.addEventListener('input', updateWaPreview);
@@ -546,9 +475,7 @@ mqDesktopPicker.addEventListener('change', () => {
 
 waForm.addEventListener('submit', (e) => {
   e.preventDefault();
-  const text = buildWaMessage();
-  const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
-  window.open(url, '_blank', 'noopener,noreferrer');
+  window.open(buildWaUrl(), '_blank', 'noopener,noreferrer');
 });
 
 copyWaBtn.addEventListener('click', () => {
